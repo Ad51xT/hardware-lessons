@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>รู้จักอุปกรณ์คอมพิวเตอร์ | สื่อการเรียนรู้ระดับอาชีวศึกษา</title>
+  <meta name="description" content="สื่อการเรียนรู้เรื่องอุปกรณ์คอมพิวเตอร์ 8 หมวด สำหรับผู้เรียนระดับอาชีวศึกษา">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* ===== ตัวแปรสี/ฟอนต์ (แก้ธีมได้ที่นี่) ===== */
+:root{
+  --paper:#F2F5F4; --surface:#FFFFFF; --ink:#12263A; --muted:#4B5B67; --line:#D3DDDA;
+  --board:#0E5A4A; --board-dark:#0A4237; --trace:#D9A25E; --glow:#E0A862;
+  --copper:#9A5A14; --copper-dark:#7C4610; --copper-soft:#F8EBD8;
+  --ok:#17703F; --ok-soft:#E3F3EA; --bad:#A92F27; --bad-soft:#FBE7E4;
+  --font-head:"Prompt","Noto Sans Thai",system-ui,sans-serif;
+  --font-body:"Sarabun","Noto Sans Thai",system-ui,sans-serif;
+  --header-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+body{margin:0;overflow-x:clip;font-family:var(--font-body);font-size:1.125rem;line-height:1.75;color:var(--ink);background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.35;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(1.55rem,3.2vw,2.1rem)}
+h3{font-size:1.4rem}
+h4{font-size:1.1rem}
+p{margin:0 0 1em}
+ul{margin:0;padding-left:1.25em}
+li+li{margin-top:.4em}
+a{color:var(--copper)}
+img,svg{max-width:100%}
+.container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.hero :focus-visible,.site-footer :focus-visible{outline-color:var(--glow)}
+
+/* ===== ปุ่ม ===== */
+.btn{display:inline-block;font:600 1rem/1.2 var(--font-body);padding:.8rem 1.4rem;border-radius:8px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn-light{background:var(--glow);color:var(--ink)}
+.btn-light:hover{background:#F0C386}
+.btn-outline{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+.btn-copper{background:var(--copper);color:#fff}
+.btn-copper:hover{background:var(--copper-dark)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* ===== ส่วนหัว ===== */
+.site-header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);height:var(--header-h)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:100%}
+.brand{font:700 1.15rem var(--font-head);color:var(--ink);text-decoration:none}
+.main-nav{display:flex;gap:.3rem}
+.main-nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:.45rem .9rem;border-radius:8px}
+.main-nav a:hover{background:var(--copper-soft)}
+.nav-toggle{display:none;font:600 1rem var(--font-body);background:none;border:2px solid var(--line);border-radius:8px;padding:.4rem .9rem;color:var(--ink);cursor:pointer}
+
+/* ===== ส่วนแนะนำ ===== */
+.hero{color:#F2F5F4;background-color:var(--ink);
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:32px 32px;padding:clamp(2.5rem,6vw,5rem) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;margin-bottom:.6em}
+.hero-text p{max-width:34em;color:#D5DEE5}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.board-figure{margin:0}
+.board-svg{display:block;width:100%;height:auto}
+.part{cursor:pointer;outline:none;transition:filter .2s}
+.part:hover,.part:focus-visible,.part.is-active{filter:drop-shadow(0 0 7px rgba(224,168,98,.95))}
+.part.is-active .hl,.part:focus-visible .hl{stroke:var(--glow);stroke-width:3}
+.hit{fill:transparent}
+.case-frame{fill:rgba(255,255,255,.05);stroke:#8FA3B3;stroke-width:2;stroke-dasharray:8 6}
+.board{fill:var(--board);stroke:var(--board-dark);stroke-width:2}
+.trace{fill:none;stroke:var(--trace);stroke-width:1.6;opacity:.65;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chipset{fill:#173F4F;stroke:#6FA7A0}
+.battery{fill:#C9D1D6;stroke:#8795A0;stroke-width:2}
+.socket{fill:#0A4237;stroke:#6FA7A0;stroke-width:2}
+.cpu-chip{fill:#B8C2CA}
+.cpu-die{fill:#5E6E7B}
+.ram-slot{fill:#E8EDF0;stroke:#6FA7A0}
+.m2{fill:#173F4F;stroke:#6FA7A0;stroke-width:2}
+.sata{fill:#12263A;stroke:#8FA3B3}
+.slot{fill:#12263A}
+.gpu-card{fill:#1B2F44;stroke:#8FA3B3;stroke-width:2}
+.fan{fill:#0F2133;stroke:#8FA3B3;stroke-width:2}
+.fan-hub{fill:#8FA3B3}
+.conn{fill:#E8EDF0;stroke:#6FA7A0;stroke-width:2}
+.pin{stroke:#12263A;stroke-width:6;stroke-dasharray:4 3}
+.io{fill:#A9B6BF;stroke:#6B7A86;stroke-width:2}
+.port{fill:#12263A}
+.svg-label{font:600 10px var(--font-body);fill:#fff;pointer-events:none}
+.board-svg .io ~ .svg-label,.board-svg .conn ~ .svg-label{fill:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.chip{font:600 .9rem var(--font-body);color:#F2F5F4;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:.25rem .85rem;cursor:pointer}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed="true"]{background:var(--glow);border-color:var(--glow);color:var(--ink)}
+.part-info{display:grid;gap:.4rem;background:rgba(255,255,255,.08);border-left:4px solid var(--glow);border-radius:0 12px 12px 0;padding:1rem 1.2rem;color:#F2F5F4}
+.part-info strong{font:600 1.2rem var(--font-head)}
+.part-info .btn{justify-self:start;margin-top:.3rem}
+
+/* ===== บทเรียน ===== */
+.lessons,.quiz{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.section-lead{color:var(--muted);max-width:42em;margin-bottom:2rem}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+.lesson-layout>*,.hero-grid>*,.footer-grid>*{min-width:0}
+.lesson-nav{background:var(--paper);position:sticky;top:var(--header-h);z-index:10;padding:.6rem 0}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;font-size:.95rem;color:var(--muted);margin-bottom:.6rem}
+.bar{flex:1 1 120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.tablist{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;scroll-snap-type:x proximity}
+.tablist button{flex:0 0 auto;scroll-snap-align:start;text-align:left;font:600 1rem/1.3 var(--font-head);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:.6rem 1rem;cursor:pointer}
+.tablist button small{display:block;font:400 .85rem var(--font-body);color:var(--muted)}
+.tablist button:hover{border-color:var(--copper)}
+.tablist button[aria-selected="true"]{background:var(--board);border-color:var(--board);color:#fff}
+.tablist button[aria-selected="true"] small{color:#CFE5DF}
+.tablist button.is-done::after{content:" ✓";color:var(--ok)}
+.tablist button.is-done[aria-selected="true"]::after{color:#9BE3BC}
+.module{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(1.2rem,3vw,2.2rem)}
+.module[hidden]{display:none}
+.module-head{display:flex;gap:1.2rem;align-items:flex-start;padding-bottom:1.2rem;border-bottom:2px solid var(--line);margin-bottom:.5rem}
+.module-tag{flex:0 0 auto;display:grid;place-items:center;min-width:5.2rem;min-height:5.2rem;padding:.4rem;border-radius:12px;background:var(--board);color:#fff;font:700 1.35rem/1.1 var(--font-head);text-align:center}
+.module-head p{margin:0;color:var(--muted)}
+.block{display:grid;gap:.4rem 1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.block h4{margin:0;color:var(--board)}
+.caution{background:var(--copper-soft);border-left:5px solid var(--copper);border-bottom:0;border-radius:0 10px 10px 0;padding:1.2rem 1.2rem;margin:1rem 0}
+.caution h4{color:var(--copper-dark)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1rem 0 0}
+.terms div{background:var(--paper);border-radius:10px;padding:.7rem 1rem}
+.terms dt{font:600 1rem var(--font-head);color:var(--board)}
+.terms dd{margin:0;font-size:.97rem;color:var(--muted);line-height:1.6}
+.module-actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin-top:1.5rem;padding-top:1.2rem;border-top:2px solid var(--line)}
+.module-actions .btn-done[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* ===== แบบทดสอบ ===== */
+.quiz{background:var(--surface);border-top:1px solid var(--line)}
+.quiz-wrap{max-width:860px}
+.q-item{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;margin:0 0 1.2rem;background:var(--paper)}
+.q-item legend{font:600 1.1rem/1.5 var(--font-head);padding:0 .4rem;margin-left:-.4rem}
+.q-opt{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem .9rem;margin-top:.5rem;background:var(--surface);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.q-opt:hover{border-color:var(--copper)}
+.q-opt input{margin-top:.45rem;accent-color:var(--board);width:1.1rem;height:1.1rem;flex:0 0 auto}
+.q-opt:has(input:checked){border-color:var(--board);background:#EAF3F1}
+.q-item.locked .q-opt{cursor:default}
+.q-opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q-opt .mark{font-weight:700;margin-left:auto;white-space:nowrap}
+.q-opt.correct .mark{color:var(--ok)}
+.q-opt.wrong .mark{color:var(--bad)}
+.q-explain{margin-top:.9rem;padding:.8rem 1rem;border-radius:10px;background:#fff;border-left:5px solid var(--board);font-size:1rem}
+.q-explain.is-wrong{border-left-color:var(--bad)}
+.q-explain b{display:block;font-family:var(--font-head)}
+.quiz-bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;background:var(--surface);border-top:2px solid var(--line);padding:.8rem 0;z-index:5}
+.quiz-buttons{display:flex;gap:.6rem}
+.warn{color:var(--bad);font-weight:600}
+.result{margin-top:1.5rem;padding:1.5rem;border-radius:16px;background:var(--ink);color:#F2F5F4}
+.result[hidden]{display:none}
+.score{font:700 3rem/1.1 var(--font-head);color:var(--glow)}
+.result h3{margin:.3rem 0}
+.result ul{margin:.5rem 0 0}
+.result a{color:var(--glow)}
+
+/* ===== ส่วนท้าย ===== */
+.site-footer{background:var(--ink);color:#D5DEE5;padding:3rem 0 1.5rem}
+.site-footer h2{color:#fff;font-size:1.25rem}
+.site-footer p{font-size:1rem}
+.site-footer strong{color:#fff}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+.copyright{width:min(1180px,100% - 2.5rem);margin:2rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2);font-size:.9rem;color:#A9B8C4}
+
+/* ===== Responsive ===== */
+@media (min-width:760px){
+  .block{grid-template-columns:150px 1fr}
+  .caution{margin-top:1rem}
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+}
+@media (min-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .lesson-layout{grid-template-columns:270px minmax(0,1fr)}
+  .lesson-nav{top:calc(var(--header-h) + 16px);padding:0}
+  .tablist{flex-direction:column;overflow:visible}
+  .tablist button{width:100%}
+}
+@media (max-width:759px){
+  html{font-size:95%}
+  .nav-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:var(--header-h);left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:.6rem 1.2rem 1rem}
+  .site-header.nav-open .main-nav{display:flex}
+  .module-head{flex-direction:column}
+  .quiz-bar{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .trace{stroke-dashoffset:0}
+}
+@media print{
+  .site-header,.hero-actions,.quiz-bar,.module-actions,.lesson-nav{display:none}
+  .module[hidden]{display:block}
+}
+
+/* ===== เพิ่มสำหรับเวอร์ชันแยกหน้าหัวข้อ ===== */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1rem}
+.topic-card{display:flex;flex-direction:column;gap:.4rem;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem;transition:border-color .2s}
+.topic-card:hover{border-color:var(--copper)}
+.topic-card .module-tag{align-self:flex-start;min-width:4.2rem;min-height:3.2rem;font-size:1.05rem}
+.topic-card h3{font-size:1.15rem;margin:.3rem 0 0}
+.topic-card p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.page-wrap{padding:1.5rem 0 3rem;max-width:900px}
+.crumbs{font-size:.95rem;color:var(--muted);margin-bottom:.8rem}
+.topic-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.topic-pills a{font:600 .92rem var(--font-body);text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:.25rem .85rem}
+.topic-pills a:hover{border-color:var(--copper)}
+.topic-pills a[aria-current="page"]{background:var(--board);border-color:var(--board);color:#fff}
+@media print{.topic-pills,.crumbs,.hero{display:none}}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+<header class="site-header" id="siteHeader"><div class="container header-inner">
+<a class="brand" href="#top">รู้จักอุปกรณ์คอมพิวเตอร์</a>
+<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">เมนู</button>
+<nav class="main-nav" id="mainNav" aria-label="เมนูหลัก"><a href="#top">หน้าแรก</a><a href="#topics">หัวข้อทั้งหมด</a><a href="#about">ผู้จัดทำ</a></nav>
+</div></header>
+<main id="main"><div id="homeView">
+<section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>รู้จักอุปกรณ์คอมพิวเตอร์ ทีละชิ้นส่วน</h1>
+        <p>สื่อการเรียนรู้สำหรับผู้เรียนสาขาเทคโนโลยีสารสนเทศ อธิบายหน้าที่ หลักการทำงาน และข้อควรระวังของอุปกรณ์หลัก 8 หมวด</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#topics">เริ่มเรียน</a>
+          <a class="btn btn-outline" href="#about">ผู้จัดทำ</a>
+        </div>
+      </div>
+
+      <figure class="board-figure">
+        <svg class="board-svg" viewBox="0 0 480 400" role="group" aria-label="แผนภาพเมนบอร์ดและอุปกรณ์ต่าง ๆ เลือกชิ้นส่วนเพื่อดูคำอธิบาย">
+          <g class="part" data-part="case" tabindex="0" role="button" aria-label="เคส (Case)">
+            <rect class="hl case-frame" x="6" y="6" width="468" height="388" rx="16"/>
+          </g>
+          <g class="part" data-part="mainboard" tabindex="0" role="button" aria-label="เมนบอร์ด (Mainboard)">
+            <rect class="hl board" x="30" y="30" width="420" height="340" rx="8"/>
+            <path class="trace" d="M100 120H140M250 120H290M195 180V200M260 210H290M330 215V240M345 105H398M100 230H140M300 330H440M60 340H280"/>
+            <rect class="chipset" x="290" y="192" width="42" height="40" rx="3"/>
+            <text class="svg-label" x="311" y="216" text-anchor="middle">Chipset</text>
+            <circle class="battery" cx="410" cy="330" r="14"/>
+          </g>
+          <g class="part" data-part="cpu" tabindex="0" role="button" aria-label="ซีพียู (CPU)">
+            <rect class="hl socket" x="140" y="70" width="110" height="110" rx="6"/>
+            <rect class="cpu-chip" x="158" y="88" width="74" height="74" rx="4"/>
+            <rect class="cpu-die" x="172" y="102" width="46" height="46" rx="2"/>
+            <text class="svg-label" x="195" y="130" text-anchor="middle">CPU</text>
+          </g>
+          <g class="part" data-part="ram" tabindex="0" role="button" aria-label="หน่วยความจำ (RAM)">
+            <rect class="hit" x="282" y="48" width="76" height="144"/>
+            <rect class="hl ram-slot" x="290" y="64" width="10" height="120" rx="2"/>
+            <rect class="hl ram-slot" x="306" y="64" width="10" height="120" rx="2"/>
+            <rect class="hl ram-slot" x="322" y="64" width="10" height="120" rx="2"/>
+            <rect class="hl ram-slot" x="338" y="64" width="10" height="120" rx="2"/>
+            <text class="svg-label" x="319" y="56" text-anchor="middle">RAM</text>
+          </g>
+          <g class="part" data-part="storage" tabindex="0" role="button" aria-label="อุปกรณ์จัดเก็บข้อมูล (SSD/HDD)">
+            <rect class="hl m2" x="140" y="198" width="120" height="26" rx="3"/>
+            <text class="svg-label" x="200" y="215" text-anchor="middle">M.2 SSD</text>
+            <rect class="hl sata" x="380" y="200" width="54" height="12" rx="2"/>
+            <rect class="hl sata" x="380" y="220" width="54" height="12" rx="2"/>
+            <text class="svg-label" x="407" y="248" text-anchor="middle">SATA</text>
+          </g>
+          <g class="part" data-part="gpu" tabindex="0" role="button" aria-label="การ์ดจอ (GPU)">
+            <rect class="slot" x="60" y="244" width="260" height="12" rx="2"/>
+            <rect class="hl gpu-card" x="48" y="262" width="300" height="62" rx="6"/>
+            <circle class="fan" cx="118" cy="293" r="22"/><circle class="fan-hub" cx="118" cy="293" r="6"/>
+            <circle class="fan" cx="238" cy="293" r="22"/><circle class="fan-hub" cx="238" cy="293" r="6"/>
+            <text class="svg-label" x="312" y="298" text-anchor="middle">GPU</text>
+          </g>
+          <g class="part" data-part="psu" tabindex="0" role="button" aria-label="เพาเวอร์ซัพพลาย (Power Supply)">
+            <rect class="hit" x="394" y="58" width="48" height="128"/>
+            <rect class="hl conn" x="400" y="64" width="36" height="96" rx="3"/>
+            <line class="pin" x1="410" x2="410" y1="72" y2="152"/>
+            <line class="pin" x1="426" x2="426" y1="72" y2="152"/>
+            <text class="svg-label" x="418" y="176" text-anchor="middle">24-pin</text>
+          </g>
+          <g class="part" data-part="peripherals" tabindex="0" role="button" aria-label="อุปกรณ์ต่อพ่วงและพอร์ต I/O">
+            <rect class="hl io" x="30" y="62" width="70" height="150" rx="3"/>
+            <rect class="port" x="38" y="72" width="22" height="14"/><rect class="port" x="68" y="72" width="22" height="14"/>
+            <rect class="port" x="38" y="92" width="22" height="14"/><rect class="port" x="68" y="92" width="22" height="14"/>
+            <rect class="port" x="38" y="114" width="28" height="22"/><rect class="port" x="72" y="118" width="22" height="10"/>
+            <circle class="port" cx="48" cy="160" r="5"/><circle class="port" cx="64" cy="160" r="5"/><circle class="port" cx="80" cy="160" r="5"/>
+            <text class="svg-label" x="65" y="196" text-anchor="middle">I/O</text>
+          </g>
+        </svg>
+        <div class="chips" id="partChips" role="group" aria-label="เลือกชิ้นส่วน"></div>
+        <figcaption class="part-info" aria-live="polite">
+          <strong id="partName"></strong>
+          <span id="partDesc"></span>
+          <button class="btn btn-copper" type="button" id="partGo">เปิดหัวข้อนี้</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="lessons" id="topics"><div class="container">
+<h2>หัวข้ออุปกรณ์คอมพิวเตอร์ 8 หมวด</h2>
+<p class="section-lead">เลือกหัวข้อที่ต้องการ แต่ละหัวข้อเป็นหน้าแยก เปิดอ่านหรือใช้สอนทีละเรื่องได้ทันที</p>
+<div class="topic-grid">
+<a class="topic-card" href="#cpu"><span class="module-tag">CPU</span><h3>CPU (Central Processing Unit)</h3><p>หน่วยประมวลผลกลาง ทำหน้าที่ประมวลผลคำสั่งของโปรแกรมและควบคุมการทำงานของอุปกรณ์อื่นในระบบ จึงมักเรียกว่า “สมองของคอมพิวเตอร์”</p></a>
+<a class="topic-card" href="#mainboard"><span class="module-tag">MB</span><h3>Mainboard (เมนบอร์ด)</h3><p>แผงวงจรหลักที่เชื่อมต่ออุปกรณ์ทุกชิ้นเข้าด้วยกัน ให้สื่อสารกันได้ และกระจายไฟไปยังอุปกรณ์เหล่านั้น</p></a>
+<a class="topic-card" href="#ram"><span class="module-tag">RAM</span><h3>RAM (Random Access Memory)</h3><p>หน่วยความจำหลักแบบชั่วคราว เก็บข้อมูลและโปรแกรมที่กำลังใช้งานอยู่ ข้อมูลจะหายไปเมื่อปิดเครื่อง (Volatile Memory)</p></a>
+<a class="topic-card" href="#storage"><span class="module-tag">SSD<br>HDD</span><h3>Storage (อุปกรณ์จัดเก็บข้อมูล)</h3><p>อุปกรณ์เก็บระบบปฏิบัติการ โปรแกรม และไฟล์ต่าง ๆ แบบถาวร ข้อมูลยังคงอยู่แม้ปิดเครื่อง</p></a>
+<a class="topic-card" href="#gpu"><span class="module-tag">GPU</span><h3>GPU (Graphics Processing Unit)</h3><p>หน่วยประมวลผลกราฟิก สร้างภาพที่แสดงบนจอภาพ มีทั้งแบบรวมอยู่ใน CPU (Integrated) และแบบการ์ดแยก (Dedicated)</p></a>
+<a class="topic-card" href="#psu"><span class="module-tag">PSU</span><h3>Power Supply (แหล่งจ่ายไฟ)</h3><p>แปลงไฟฟ้ากระแสสลับ (AC) จากเต้าเสียบ ให้เป็นไฟฟ้ากระแสตรง (DC) ที่เสถียรสำหรับอุปกรณ์ภายในเครื่อง</p></a>
+<a class="topic-card" href="#case"><span class="module-tag">Case</span><h3>Case (เคสคอมพิวเตอร์)</h3><p>โครงสร้างที่ใช้ยึดและป้องกันอุปกรณ์ภายใน พร้อมช่วยจัดการลมเพื่อระบายความร้อน</p></a>
+<a class="topic-card" href="#peripherals"><span class="module-tag">I/O</span><h3>อุปกรณ์ต่อพ่วง (Input / Output)</h3><p>อุปกรณ์ภายนอกที่ต่อเข้ากับคอมพิวเตอร์ แบ่งเป็นอุปกรณ์นำข้อมูลเข้า อุปกรณ์แสดงผล และอุปกรณ์ที่ทำได้ทั้งสองอย่าง</p></a>
+</div></div></section>
+</div>
+<div class="container page-wrap topic-view" id="view-cpu" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › CPU</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu" aria-current="page">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram">RAM</a><a href="#storage">Storage</a><a href="#gpu">GPU</a><a href="#psu">Power Supply</a><a href="#case">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">CPU</span>
+              <div><h3>CPU (Central Processing Unit)</h3>
+              <p>หน่วยประมวลผลกลาง ทำหน้าที่ประมวลผลคำสั่งของโปรแกรมและควบคุมการทำงานของอุปกรณ์อื่นในระบบ จึงมักเรียกว่า “สมองของคอมพิวเตอร์”</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>รับคำสั่งจากโปรแกรม แล้วคำนวณ เปรียบเทียบ และตัดสินใจตามคำสั่งนั้น</li>
+                <li>ควบคุมการไหลของข้อมูลระหว่าง RAM ไดรฟ์ การ์ดจอ และอุปกรณ์อื่น</li>
+                <li>ผู้ผลิตหลักที่พบทั่วไป ได้แก่ Intel (ตระกูล Core) และ AMD (ตระกูล Ryzen)</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>ทำงานเป็นวงจรซ้ำ ๆ คือ ดึงคำสั่งจาก RAM (Fetch) ถอดรหัส (Decode) ประมวลผล (Execute) และเขียนผลลัพธ์กลับ</li>
+                <li>ภายในมีหน่วยคำนวณ (ALU) หน่วยควบคุม (CU) รีจิสเตอร์ และหน่วยความจำแคช (L1, L2, L3) ที่เร็วมาก</li>
+                <li>ความเร็วสัญญาณนาฬิกา (GHz) จำนวนคอร์ และเธรด มีผลต่อปริมาณงานที่ทำได้พร้อมกัน</li>
+                <li>เมื่อร้อนเกินไป CPU จะลดความเร็วลงเองเพื่อป้องกันความเสียหาย (Thermal Throttling)</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>เลือก CPU ให้ตรงกับซ็อกเก็ตของเมนบอร์ด เช่น Intel LGA1700 หรือ AMD AM5</li>
+                <li>จับที่ขอบเท่านั้น ห้ามแตะขาหรือจุดสัมผัส และจัดมุมที่มีสัญลักษณ์สามเหลี่ยมให้ตรงก่อนวางลงซ็อกเก็ต ห้ามออกแรงกด</li>
+                <li>ทาซิลิโคนระบายความร้อน (Thermal Paste) บาง ๆ ในปริมาณพอเหมาะ และต่อสายพัดลมเข้าขั้ว CPU_FAN</li>
+                <li>ทำความสะอาดฝุ่นที่ฮีตซิงก์และพัดลมสม่ำเสมอ และตรวจดูอุณหภูมิเมื่อใช้งานหนัก</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>Core / Thread</dt><dd>แกนประมวลผล และสายงานย่อยที่แต่ละแกนรับได้</dd></div>
+              <div><dt>Cache</dt><dd>หน่วยความจำเล็กแต่เร็วมากภายใน CPU</dd></div>
+              <div><dt>TDP</dt><dd>ค่าความร้อนโดยประมาณที่ระบบระบายความร้อนต้องรองรับ</dd></div>
+              <div><dt>Socket</dt><dd>ช่องเสียบ CPU บนเมนบอร์ด</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#top">← หน้าแรก</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#mainboard">Mainboard →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-mainboard" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › Mainboard</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard" aria-current="page">Mainboard</a><a href="#ram">RAM</a><a href="#storage">Storage</a><a href="#gpu">GPU</a><a href="#psu">Power Supply</a><a href="#case">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">MB</span>
+              <div><h3>Mainboard (เมนบอร์ด)</h3>
+              <p>แผงวงจรหลักที่เชื่อมต่ออุปกรณ์ทุกชิ้นเข้าด้วยกัน ให้สื่อสารกันได้ และกระจายไฟไปยังอุปกรณ์เหล่านั้น</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>เป็นที่ติดตั้ง CPU, RAM, การ์ดจอ และไดรฟ์จัดเก็บข้อมูล</li>
+                <li>เป็นเส้นทางสื่อสารข้อมูลและกระจายไฟไปยังอุปกรณ์ต่าง ๆ</li>
+                <li>เก็บเฟิร์มแวร์ BIOS/UEFI และมีพอร์ตสำหรับต่ออุปกรณ์ภายนอก</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>ชิปเซ็ต (Chipset) ควบคุมการสื่อสารระหว่าง CPU กับอุปกรณ์ต่าง ๆ ผ่านเส้นทางวงจรทองแดงบนแผ่น PCB หลายชั้น</li>
+                <li>วงจร VRM แปลงไฟ 12V จากพาวเวอร์ซัพพลายให้เป็นแรงดันต่ำที่ CPU และ RAM ต้องการ</li>
+                <li>เมื่อเปิดเครื่อง UEFI/BIOS จะตรวจสอบอุปกรณ์ (POST) แล้วจึงโหลดระบบปฏิบัติการจากไดรฟ์</li>
+                <li>แบตเตอรี่กลม CR2032 จ่ายไฟให้ชิป CMOS เพื่อเก็บค่าตั้งของ BIOS และนาฬิกา</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>เลือกเมนบอร์ดให้ตรงกับซ็อกเก็ต CPU ชนิดของ RAM และขนาดของเคส (ATX, Micro-ATX, Mini-ITX)</li>
+                <li>ใช้น็อตรอง (Standoff) ให้ตรงตำแหน่งรูยึด เพื่อไม่ให้แผงวงจรลัดวงจรกับตัวเคส และขันพอแน่น ห้ามฝืน</li>
+                <li>ต่อสายไฟ 24-pin และสายไฟ CPU ให้เสียบสนิท</li>
+                <li>อัปเดต BIOS เมื่อจำเป็นเท่านั้น และห้ามปิดเครื่องระหว่างอัปเดต</li>
+                <li>ปัดฝุ่นด้วยแปรงนุ่ม และระวังไม่ให้แผงวงจรงอหรือเป็นรอยขีดข่วน</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>Chipset</dt><dd>ชิปควบคุมการสื่อสารของอุปกรณ์บนเมนบอร์ด</dd></div>
+              <div><dt>BIOS / UEFI</dt><dd>เฟิร์มแวร์เริ่มต้นการทำงานของเครื่อง</dd></div>
+              <div><dt>VRM</dt><dd>วงจรควบคุมและแปลงแรงดันไฟให้ CPU</dd></div>
+              <div><dt>Form Factor</dt><dd>ขนาดและรูปแบบของเมนบอร์ด</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#cpu">← CPU</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#ram">RAM →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-ram" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › RAM</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram" aria-current="page">RAM</a><a href="#storage">Storage</a><a href="#gpu">GPU</a><a href="#psu">Power Supply</a><a href="#case">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">RAM</span>
+              <div><h3>RAM (Random Access Memory)</h3>
+              <p>หน่วยความจำหลักแบบชั่วคราว เก็บข้อมูลและโปรแกรมที่กำลังใช้งานอยู่ ข้อมูลจะหายไปเมื่อปิดเครื่อง (Volatile Memory)</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>พักข้อมูลและโปรแกรมที่กำลังทำงาน เพื่อให้ CPU เรียกใช้ได้เร็วกว่าการอ่านจากไดรฟ์มาก</li>
+                <li>ยิ่งมีความจุมาก ยิ่งเปิดหลายโปรแกรมพร้อมกันได้อย่างลื่นไหล</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>RAM ชนิด DRAM เก็บข้อมูลเป็นบิตในเซลล์ที่ประกอบด้วยตัวเก็บประจุและทรานซิสเตอร์ และต้องรีเฟรชค่าอย่างสม่ำเสมอ</li>
+                <li>CPU เข้าถึงข้อมูลตามตำแหน่ง (Address) ได้โดยตรง จึงเรียกว่า Random Access</li>
+                <li>ปัจจุบันนิยม DDR4 และ DDR5 ซึ่งมีตำแหน่งร่องบากต่างกัน ไม่สามารถใช้แทนกันได้</li>
+                <li>การติดตั้งเป็นคู่ (Dual Channel) ช่วยเพิ่มอัตราการส่งข้อมูล และเมื่อ RAM เต็ม ระบบจะใช้พื้นที่ไดรฟ์แทนชั่วคราวทำให้ช้าลง</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>เลือกชนิด (DDR4/DDR5) ให้ตรงกับเมนบอร์ด</li>
+                <li>จัดร่องบากให้ตรงกับช่อง แล้วกดทั้งสองด้านจนคลิปล็อกสนิท</li>
+                <li>จับที่ขอบโมดูล ห้ามแตะแผ่นทองแดงสีทอง และป้องกันไฟฟ้าสถิตทุกครั้ง</li>
+                <li>ปิดเครื่องและถอดปลั๊กก่อนติดตั้งหรือถอด RAM</li>
+                <li>หากเครื่องไม่ติด ให้ลองถอดแล้วเสียบใหม่ หรือทดสอบทีละแถว</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>DDR</dt><dd>มาตรฐานหน่วยความจำ เช่น DDR4, DDR5</dd></div>
+              <div><dt>MT/s</dt><dd>หน่วยบอกความเร็วในการถ่ายโอนข้อมูล</dd></div>
+              <div><dt>Dual Channel</dt><dd>การใช้ RAM สองช่องทางพร้อมกัน</dd></div>
+              <div><dt>Volatile</dt><dd>ข้อมูลหายเมื่อไม่มีไฟเลี้ยง</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#mainboard">← Mainboard</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#storage">Storage →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-storage" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › Storage</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram">RAM</a><a href="#storage" aria-current="page">Storage</a><a href="#gpu">GPU</a><a href="#psu">Power Supply</a><a href="#case">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">SSD<br>HDD</span>
+              <div><h3>Storage (อุปกรณ์จัดเก็บข้อมูล)</h3>
+              <p>อุปกรณ์เก็บระบบปฏิบัติการ โปรแกรม และไฟล์ต่าง ๆ แบบถาวร ข้อมูลยังคงอยู่แม้ปิดเครื่อง</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>เก็บระบบปฏิบัติการ โปรแกรม และไฟล์ของผู้ใช้</li>
+                <li>ส่งข้อมูลเข้า RAM เมื่อมีการเปิดโปรแกรมหรือไฟล์</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li><b>HDD</b> ใช้จานแม่เหล็กที่หมุนด้วยความเร็ว เช่น 5,400 หรือ 7,200 รอบต่อนาที โดยหัวอ่านเขียนลอยเหนือผิวจานเพื่ออ่านและบันทึกข้อมูล</li>
+                <li><b>SSD</b> เก็บข้อมูลในหน่วยความจำแฟลช (NAND) ควบคุมด้วยชิปคอนโทรลเลอร์ ไม่มีชิ้นส่วนเคลื่อนไหว จึงเร็ว เงียบ และทนแรงกระแทกกว่า</li>
+                <li>อินเทอร์เฟซ SATA เหมาะกับ HDD และ SSD ทั่วไป ส่วน NVMe บนช่อง M.2 ใช้ PCI Express จึงเร็วกว่ามาก</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>HDD ห้ามกระแทกหรือเคลื่อนย้ายขณะกำลังทำงาน เพราะหัวอ่านอาจขูดกับจานได้</li>
+                <li>สำรองข้อมูลสำคัญไว้เสมอ เช่น เก็บอย่างน้อย 2 ที่ที่แยกกัน</li>
+                <li>เหลือพื้นที่ว่างไว้ประมาณ 10–20% เพื่อให้ทำงานได้เต็มประสิทธิภาพ</li>
+                <li>ไม่ต้องจัดเรียงข้อมูล (Defragment) กับ SSD และตรวจสุขภาพไดรฟ์ด้วย S.M.A.R.T. เป็นระยะ</li>
+                <li>ไม่ปิดเครื่องหรือถอดไฟขณะกำลังเขียนข้อมูล</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>SATA</dt><dd>อินเทอร์เฟซเชื่อมต่อไดรฟ์แบบสายข้อมูล</dd></div>
+              <div><dt>NVMe</dt><dd>โปรโตคอลความเร็วสูงสำหรับ SSD ผ่าน PCIe</dd></div>
+              <div><dt>M.2</dt><dd>รูปแบบช่องเสียบการ์ดขนาดเล็กบนเมนบอร์ด</dd></div>
+              <div><dt>S.M.A.R.T.</dt><dd>ระบบรายงานสุขภาพของไดรฟ์</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#ram">← RAM</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#gpu">GPU →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-gpu" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › GPU</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram">RAM</a><a href="#storage">Storage</a><a href="#gpu" aria-current="page">GPU</a><a href="#psu">Power Supply</a><a href="#case">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">GPU</span>
+              <div><h3>GPU (Graphics Processing Unit)</h3>
+              <p>หน่วยประมวลผลกราฟิก สร้างภาพที่แสดงบนจอภาพ มีทั้งแบบรวมอยู่ใน CPU (Integrated) และแบบการ์ดแยก (Dedicated)</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>ประมวลผลภาพ 2D/3D วิดีโอ เกม และงานออกแบบ</li>
+                <li>ส่งสัญญาณภาพไปยังจอภาพผ่านพอร์ต เช่น HDMI และ DisplayPort</li>
+                <li>ช่วยงานคำนวณแบบขนาน เช่น การเรนเดอร์และงานด้าน AI</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>ภายในมีแกนประมวลผลขนาดเล็กจำนวนมากทำงานพร้อมกัน เหมาะกับข้อมูลที่ต้องคำนวณซ้ำ ๆ เช่น พิกเซลจำนวนมาก</li>
+                <li>มีหน่วยความจำของตัวเองเรียกว่า VRAM เช่น GDDR6 เก็บเท็กซ์เจอร์และเฟรมภาพ</li>
+                <li>CPU ส่งคำสั่งวาดภาพมาให้ GPU ประมวลผลเป็นเฟรม แล้วส่งออกไปยังจอภาพ</li>
+                <li>การ์ดแยกเชื่อมต่อกับเมนบอร์ดผ่านช่อง PCI Express x16</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>ตรวจสอบกำลังวัตต์ของพาวเวอร์ซัพพลายและชนิดขั้วต่อไฟเสริมที่การ์ดต้องใช้ก่อนซื้อ</li>
+                <li>เสียบสายไฟเสริมให้สนิทและไม่ดัดสายแรงจนหักงอที่หัวต่อ</li>
+                <li>ตรวจความยาวและความหนาของการ์ดว่าเคสรองรับ และใช้ตัวค้ำเมื่อการ์ดมีน้ำหนักมาก</li>
+                <li>ทำความสะอาดฝุ่นที่พัดลมและฮีตซิงก์ และติดตั้งไดรเวอร์จากเว็บไซต์ผู้ผลิต</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>VRAM</dt><dd>หน่วยความจำเฉพาะของการ์ดจอ</dd></div>
+              <div><dt>PCIe x16</dt><dd>ช่องเสียบความเร็วสูงสำหรับการ์ดจอ</dd></div>
+              <div><dt>Integrated</dt><dd>GPU ที่รวมอยู่ในตัว CPU</dd></div>
+              <div><dt>Driver</dt><dd>ซอฟต์แวร์ที่ทำให้ระบบใช้งานการ์ดจอได้เต็มที่</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#storage">← Storage</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#psu">Power Supply →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-psu" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › Power Supply</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram">RAM</a><a href="#storage">Storage</a><a href="#gpu">GPU</a><a href="#psu" aria-current="page">Power Supply</a><a href="#case">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">PSU</span>
+              <div><h3>Power Supply (แหล่งจ่ายไฟ)</h3>
+              <p>แปลงไฟฟ้ากระแสสลับ (AC) จากเต้าเสียบ ให้เป็นไฟฟ้ากระแสตรง (DC) ที่เสถียรสำหรับอุปกรณ์ภายในเครื่อง</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>รับไฟบ้านและแปลงเป็นไฟ DC ระดับ +12V, +5V และ +3.3V</li>
+                <li>จ่ายไฟไปยังเมนบอร์ด CPU การ์ดจอ และไดรฟ์ต่าง ๆ</li>
+                <li>มีวงจรป้องกัน เช่น ป้องกันไฟเกิน กระแสเกิน และไฟลัดวงจร</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>ใช้วงจรสวิตชิ่ง แปลง AC เป็น DC ผ่านวงจรเรียงกระแส หม้อแปลง และวงจรกรองให้เรียบ</li>
+                <li>ค่า 80 PLUS (Bronze, Silver, Gold, Platinum, Titanium) บอกประสิทธิภาพการแปลงไฟ ยิ่งสูงยิ่งสูญเสียเป็นความร้อนน้อย</li>
+                <li>ขั้วต่อหลัก ได้แก่ 24-pin เข้าเมนบอร์ด, CPU 4+4 pin, PCIe สำหรับการ์ดจอ, SATA และ Molex</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>เลือกกำลังวัตต์ให้เพียงพอและเผื่อไว้ประมาณ 20–30% จากความต้องการรวมของอุปกรณ์</li>
+                <li>ห้ามเปิดฝาพาวเวอร์ซัพพลาย เพราะตัวเก็บประจุภายในอาจยังเก็บไฟฟ้าอันตรายแม้ถอดปลั๊กแล้ว</li>
+                <li>ปิดสวิตช์และถอดปลั๊กก่อนต่อหรือถอดสายทุกครั้ง และเสียบตามรูปทรงของขั้ว ห้ามฝืน</li>
+                <li>ใช้ปลั๊กที่มีสายดิน และควรมีอุปกรณ์กันไฟกระชากหรือ UPS</li>
+                <li>ไม่วางสิ่งของปิดช่องระบายอากาศ และทำความสะอาดฝุ่นเป็นระยะ</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>Wattage</dt><dd>กำลังไฟสูงสุดที่จ่ายได้ มีหน่วยเป็นวัตต์</dd></div>
+              <div><dt>80 PLUS</dt><dd>มาตรฐานรับรองประสิทธิภาพการแปลงไฟ</dd></div>
+              <div><dt>Modular</dt><dd>แบบถอดสายที่ไม่ใช้ออกได้</dd></div>
+              <div><dt>UPS</dt><dd>เครื่องสำรองไฟ</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#gpu">← GPU</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#case">Case →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-case" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › Case</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram">RAM</a><a href="#storage">Storage</a><a href="#gpu">GPU</a><a href="#psu">Power Supply</a><a href="#case" aria-current="page">Case</a><a href="#peripherals">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">Case</span>
+              <div><h3>Case (เคสคอมพิวเตอร์)</h3>
+              <p>โครงสร้างที่ใช้ยึดและป้องกันอุปกรณ์ภายใน พร้อมช่วยจัดการลมเพื่อระบายความร้อน</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li>ยึดและรองรับเมนบอร์ด พาวเวอร์ซัพพลาย ไดรฟ์ และการ์ดต่าง ๆ</li>
+                <li>ป้องกันฝุ่น แรงกระแทก และลดเสียงรบกวน</li>
+                <li>มีปุ่มเปิดเครื่อง และพอร์ตด้านหน้า เช่น USB และช่องเสียง</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>ออกแบบทางเดินลม (Airflow) ให้ดูดลมเย็นเข้าทางด้านหน้าหรือด้านล่าง แล้วไล่ลมร้อนออกทางด้านหลังหรือด้านบน เพราะอากาศร้อนลอยตัวขึ้น</li>
+                <li>แรงดันบวก คือ ลมเข้ามากกว่าลมออก ช่วยลดฝุ่น ส่วนแรงดันลบ คือ ลมออกมากกว่าลมเข้า</li>
+                <li>เคสมีหลายขนาด เช่น Full Tower, Mid Tower และ Mini-ITX ต้องเลือกให้รองรับฟอร์มแฟกเตอร์ของเมนบอร์ด</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>ตรวจว่าเคสรองรับความสูงของชุดระบายความร้อน ความยาวของการ์ดจอ และขนาดของพาวเวอร์ซัพพลาย</li>
+                <li>ระวังขอบโลหะคมเมื่อเปิดฝาเคสหรือประกอบอุปกรณ์</li>
+                <li>ก่อนเปิดฝาเคส ให้ปิดเครื่อง ถอดสายไฟ และคายประจุไฟฟ้าสถิตจากตัวผู้ปฏิบัติงาน</li>
+                <li>จัดสายให้เรียบร้อยไม่ขวางทางลม และไม่วางเคสชิดผนังจนปิดช่องระบายอากาศ</li>
+                <li>ทำความสะอาดแผ่นกรองฝุ่นเป็นระยะ และไม่วางเคสในที่ชื้น</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>Form Factor</dt><dd>ขนาดมาตรฐานที่เคสและเมนบอร์ดรองรับ</dd></div>
+              <div><dt>Airflow</dt><dd>ทิศทางการไหลของลมภายในเคส</dd></div>
+              <div><dt>Dust Filter</dt><dd>แผ่นกรองฝุ่นที่ช่องรับลม</dd></div>
+              <div><dt>Standoff</dt><dd>น็อตรองรับเมนบอร์ดให้ห่างจากตัวเคส</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#psu">← Power Supply</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#peripherals">อุปกรณ์ต่อพ่วง →</a></div>
+</div>
+<div class="container page-wrap topic-view" id="view-peripherals" hidden>
+<nav class="crumbs" aria-label="ตำแหน่งหน้า"><a href="#top">หน้าแรก</a> › อุปกรณ์ต่อพ่วง</nav>
+<nav class="topic-pills" aria-label="เลือกหัวข้อ"><a href="#cpu">CPU</a><a href="#mainboard">Mainboard</a><a href="#ram">RAM</a><a href="#storage">Storage</a><a href="#gpu">GPU</a><a href="#psu">Power Supply</a><a href="#case">Case</a><a href="#peripherals" aria-current="page">อุปกรณ์ต่อพ่วง</a></nav>
+<article class="module">
+            <header class="module-head">
+              <span class="module-tag">I/O</span>
+              <div><h3>อุปกรณ์ต่อพ่วง (Input / Output)</h3>
+              <p>อุปกรณ์ภายนอกที่ต่อเข้ากับคอมพิวเตอร์ แบ่งเป็นอุปกรณ์นำข้อมูลเข้า อุปกรณ์แสดงผล และอุปกรณ์ที่ทำได้ทั้งสองอย่าง</p></div>
+            </header>
+            <section class="block"><h4>หน้าที่</h4><div>
+              <ul>
+                <li><b>อุปกรณ์รับเข้า (Input)</b> เช่น คีย์บอร์ด เมาส์ สแกนเนอร์ ไมโครโฟน และเว็บแคม</li>
+                <li><b>อุปกรณ์แสดงผล (Output)</b> เช่น จอภาพ เครื่องพิมพ์ ลำโพง และโปรเจกเตอร์</li>
+                <li><b>ทั้งรับเข้าและแสดงผล</b> เช่น จอสัมผัส และไดรฟ์ภายนอก</li>
+              </ul></div></section>
+            <section class="block"><h4>หลักการทำงาน</h4><div>
+              <ul>
+                <li>เชื่อมต่อผ่านพอร์ต เช่น USB-A, USB-C, HDMI, DisplayPort, แจ็กเสียง 3.5 มม. และ RJ-45 หรือเชื่อมต่อไร้สายด้วย Bluetooth และ Wi-Fi</li>
+                <li>อุปกรณ์แปลงการกระทำของผู้ใช้หรือข้อมูลให้เป็นสัญญาณดิจิทัลที่คอมพิวเตอร์เข้าใจ โดยมีไดรเวอร์ (Driver) เป็นตัวกลางสื่อสารกับระบบปฏิบัติการ</li>
+                <li>อุปกรณ์ที่รองรับ Plug and Play จะถูกตรวจพบและติดตั้งอัตโนมัติเมื่อเสียบ</li>
+              </ul></div></section>
+            <section class="block caution"><h4>ข้อควรระวังและการดูแลรักษา</h4><div>
+              <ul>
+                <li>ใช้สายและพอร์ตให้ถูกชนิด และจับที่หัวต่อเมื่อถอด ไม่ดึงที่ตัวสาย</li>
+                <li>ก่อนถอดแฟลชไดรฟ์หรือฮาร์ดดิสก์ภายนอก ให้เลือก “นำอุปกรณ์ออกอย่างปลอดภัย” (Safely Remove) เพื่อป้องกันข้อมูลเสียหาย</li>
+                <li>เช็ดหน้าจอด้วยผ้าไมโครไฟเบอร์แห้งหรือชุบน้ำหมาด ๆ ห้ามฉีดน้ำยาลงบนหน้าจอโดยตรง</li>
+                <li>ใช้เครื่องพิมพ์สม่ำเสมอและเลือกหมึกหรือโทนเนอร์ให้ตรงรุ่น เพื่อลดปัญหาหัวพิมพ์ตัน</li>
+                <li>ติดตั้งไดรเวอร์จากแหล่งที่เชื่อถือได้ และไม่ต่อ USB Hub ที่ไม่มีไฟเลี้ยงกับอุปกรณ์ที่กินไฟมาก</li>
+              </ul></div></section>
+            <dl class="terms">
+              <div><dt>USB</dt><dd>มาตรฐานพอร์ตเชื่อมต่ออุปกรณ์ที่ใช้แพร่หลาย</dd></div>
+              <div><dt>HDMI / DisplayPort</dt><dd>พอร์ตส่งภาพและเสียงไปยังจอภาพ</dd></div>
+              <div><dt>Driver</dt><dd>ซอฟต์แวร์ควบคุมอุปกรณ์</dd></div>
+              <div><dt>Plug and Play</dt><dd>ระบบตรวจพบและติดตั้งอุปกรณ์อัตโนมัติ</dd></div>
+            </dl>
+          </article>
+<div class="module-actions"><a class="btn btn-ghost" href="#case">← Case</a><button type="button" class="btn btn-ghost" data-print>พิมพ์หน้านี้</button><a class="btn btn-copper" href="#topics">กลับหน้ารวมหัวข้อ</a></div>
+</div>
+</main>
+<footer class="site-footer" id="about">
+  <div class="container footer-grid">
+    <div>
+      <h2>ผู้จัดทำโครงงานวิชาชีพ</h2>
+      <p><strong>ชื่อผู้จัดทำ:</strong> นายผดุงเกียรติ ผาจันยอ</p>
+      <p><strong>สาขาวิชา:</strong> เทคโนโลยีสารสนเทศ</p>
+      <p><strong>สถานศึกษา:</strong> วิทยาลัยเทคนิคสกลนคร</p>
+      <p><strong>โครงงาน:</strong> เว็บไซต์สื่อการเรียนรู้เรื่องอุปกรณ์คอมพิวเตอร์</p>
+    </div>
+    <div>
+      <h2>หมายเหตุอ้างอิงแหล่งข้อมูล</h2>
+      <p>เนื้อหาเรียบเรียงเพื่อใช้ในการศึกษา โดยอ้างอิงความรู้พื้นฐานด้านฮาร์ดแวร์คอมพิวเตอร์ ตำราและหลักสูตรด้านเทคโนโลยีสารสนเทศ และข้อมูลทั่วไปจากผู้ผลิตและองค์กรมาตรฐาน ได้แก่ Intel (intel.com), AMD (amd.com), NVIDIA (nvidia.com), JEDEC (jedec.org), PCI-SIG (pcisig.com), USB-IF (usb.org) และ 80 PLUS (80plus.org)</p>
+      <p>ข้อมูลรุ่นและสเปกอาจเปลี่ยนแปลงตามยุคสมัย ควรตรวจสอบกับเว็บไซต์ผู้ผลิตก่อนนำไปใช้งานจริง</p>
+    </div>
+  </div>
+  <p class="copyright">© <span id="year"></span> สื่อการเรียนรู้เพื่อการศึกษา โครงงานวิชาชีพ วิทยาลัยเทคนิคสกลนคร</p>
+</footer>
+<script>
+/* สคริปต์เวอร์ชันแยกหน้าหัวข้อ: เมนูมือถือ แผนภาพเมนบอร์ด และปุ่มพิมพ์ */
+(function () {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+  // เมนูมือถือ
+  const header = $('#siteHeader'), toggle = $('#navToggle');
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // ปีใน Footer (พ.ศ.)
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear() + 543;
+
+  // ปุ่มพิมพ์หน้า
+  $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+
+  // แผนภาพเมนบอร์ด (เฉพาะหน้าแรก)
+  const chipBox = $('#partChips');
+  if (!chipBox) return;
+  const IDS = ['cpu', 'mainboard', 'ram', 'storage', 'gpu', 'psu', 'case', 'peripherals'];
+  const PARTS = {
+    cpu: ['CPU', 'หน่วยประมวลผลกลาง ทำหน้าที่ประมวลผลคำสั่งของโปรแกรม เปรียบเสมือนสมองของคอมพิวเตอร์'],
+    mainboard: ['Mainboard', 'แผงวงจรหลักที่เชื่อมต่ออุปกรณ์ทุกชิ้นเข้าด้วยกัน และกระจายไฟไปยังอุปกรณ์เหล่านั้น'],
+    ram: ['RAM', 'หน่วยความจำชั่วคราว เก็บข้อมูลและโปรแกรมที่กำลังใช้งานให้ CPU เรียกใช้ได้รวดเร็ว'],
+    storage: ['Storage (SSD/HDD)', 'อุปกรณ์เก็บระบบปฏิบัติการ โปรแกรม และไฟล์แบบถาวร แม้ปิดเครื่องข้อมูลก็ยังอยู่'],
+    gpu: ['GPU', 'หน่วยประมวลผลกราฟิก สร้างภาพที่แสดงบนจอภาพ และช่วยคำนวณงานแบบขนาน'],
+    psu: ['Power Supply', 'แปลงไฟบ้าน (AC) เป็นไฟกระแสตรง (DC) ที่เสถียรสำหรับอุปกรณ์ภายในเครื่อง'],
+    case: ['Case', 'โครงสร้างที่ยึดและป้องกันอุปกรณ์ภายใน พร้อมช่วยจัดการลมระบายความร้อน'],
+    peripherals: ['อุปกรณ์ต่อพ่วง (I/O)', 'อุปกรณ์นำข้อมูลเข้า แสดงผล และพอร์ตเชื่อมต่อ เช่น คีย์บอร์ด จอภาพ เครื่องพิมพ์']
+  };
+  IDS.forEach(id => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.part = id;
+    b.setAttribute('aria-pressed', 'false'); b.textContent = PARTS[id][0];
+    chipBox.appendChild(b);
+  });
+  let active = 'cpu';
+  function select(id) {
+    if (!PARTS[id]) return;
+    active = id;
+    $$('.part').forEach(p => p.classList.toggle('is-active', p.dataset.part === id));
+    $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.part === id)));
+    $('#partName').textContent = PARTS[id][0];
+    $('#partDesc').textContent = PARTS[id][1];
+  }
+  $$('.part').forEach(p => {
+    p.addEventListener('click', () => select(p.dataset.part));
+    p.addEventListener('mouseenter', () => select(p.dataset.part));
+    p.addEventListener('focus', () => select(p.dataset.part));
+    p.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.dataset.part); }
+    });
+  });
+  chipBox.addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if (c) select(c.dataset.part);
+  });
+  $('#partGo').addEventListener('click', () => { window.location.hash = active; });
+  select('cpu');
+})();
+
+
+(function(){
+  var IDS=['cpu', 'mainboard', 'ram', 'storage', 'gpu', 'psu', 'case', 'peripherals'];
+  function route(){
+    var id=location.hash.slice(1), isTopic=IDS.indexOf(id)>-1;
+    document.getElementById('homeView').hidden=isTopic;
+    Array.prototype.forEach.call(document.querySelectorAll('.topic-view'),function(v){v.hidden=v.id!=='view-'+id;});
+    if(isTopic){window.scrollTo(0,0);return;}
+    var el=id&&document.getElementById(id);
+    if(el)el.scrollIntoView(); else window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+
+</script>
+</body>
+</html>
